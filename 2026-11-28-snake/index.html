@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Snake — Daily Mini Project</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="game-shell">
+    <header>
+      <h1>🐍 Snake</h1>
+      <p class="tagline">Eat, grow, don't bite yourself.</p>
+    </header>
+
+    <section class="scoreboard">
+      <div class="score-box">
+        <span class="label">Score</span>
+        <span id="score" class="value">0</span>
+      </div>
+      <div class="score-box">
+        <span class="label">Best</span>
+        <span id="best" class="value">0</span>
+      </div>
+      <div class="score-box">
+        <span class="label">Speed</span>
+        <span id="speed" class="value">1×</span>
+      </div>
+    </section>
+
+    <div class="board-wrap">
+      <canvas id="board" width="400" height="400" aria-label="Snake game board"></canvas>
+      <div id="overlay" class="overlay">
+        <p id="overlay-title">Ready?</p>
+        <p id="overlay-text">Use arrow keys or WASD to steer.<br>Eat the red apples to grow.</p>
+        <button id="start-btn" type="button">▶ Start game</button>
+      </div>
+    </div>
+
+    <div class="controls">
+      <button id="pause-btn" type="button" disabled>⏸ Pause</button>
+      <button id="restart-btn" type="button">↻ Restart</button>
+    </div>
+
+    <div class="dpad" aria-label="Touch controls">
+      <button type="button" data-dir="up" aria-label="Up">▲</button>
+      <button type="button" data-dir="left" aria-label="Left">◀</button>
+      <button type="button" data-dir="down" aria-label="Down">▼</button>
+      <button type="button" data-dir="right" aria-label="Right">▶</button>
+    </div>
+
+    <footer>
+      <p>Arrow keys / WASD / swipe to steer · Space to pause · P to pause</p>
+    </footer>
+  </main>
+  <script src="script.js"></script>
+</body>
+</html>
