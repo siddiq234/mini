@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pomodoro Timer — Focus, Break, Repeat</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="app">
+    <header>
+      <h1>🍅 Pomodoro Timer</h1>
+      <p class="subtitle">Focus for 25 minutes, then take a break. Small steps, big work.</p>
+    </header>
+
+    <section class="timer-card" id="timerCard">
+      <div class="mode-tabs" role="tablist" aria-label="Timer mode">
+        <button class="mode-tab active" data-mode="focus" role="tab" aria-selected="true">Focus</button>
+        <button class="mode-tab" data-mode="short" role="tab" aria-selected="false">Short Break</button>
+        <button class="mode-tab" data-mode="long" role="tab" aria-selected="false">Long Break</button>
+      </div>
+
+      <div class="ring-wrap">
+        <svg class="ring" viewBox="0 0 300 300" aria-hidden="true">
+          <circle class="ring-bg" cx="150" cy="150" r="132"></circle>
+          <circle class="ring-fg" id="ringFg" cx="150" cy="150" r="132"></circle>
+        </svg>
+        <div class="ring-center">
+          <div class="time" id="timeDisplay" aria-live="polite">25:00</div>
+          <div class="mode-label" id="modeLabel">Focus time</div>
+          <div class="task-label" id="taskLabel">No task set — add one below</div>
+        </div>
+      </div>
+
+      <div class="session-dots" id="sessionDots" title="Focus sessions completed in this cycle"></div>
+
+      <div class="controls">
+        <button class="btn btn-primary" id="startPauseBtn">Start</button>
+        <button class="btn" id="resetBtn">Reset</button>
+        <button class="btn" id="skipBtn">Skip →</button>
+      </div>
+    </section>
+
+    <section class="panel">
+      <h2>🎯 Current task</h2>
+      <div class="task-row">
+        <input type="text" id="taskInput" placeholder="What are you working on?" maxlength="80" aria-label="Current task">
+        <button class="btn btn-small" id="setTaskBtn">Set task</button>
+      </div>
+      <p class="hint">The task shows under the timer so you keep your eyes on one thing.</p>
+    </section>
+
+    <section class="panel">
+      <h2>⚙️ Durations <span class="muted">(minutes)</span></h2>
+      <div class="settings">
+        <label>Focus
+          <input type="number" id="focusLen" min="1" max="120" value="25">
+        </label>
+        <label>Short break
+          <input type="number" id="shortLen" min="1" max="60" value="5">
+        </label>
+        <label>Long break
+          <input type="number" id="longLen" min="1" max="90" value="15">
+        </label>
+      </div>
+      <p class="hint">Changing a duration resets the current timer to that mode's new length.</p>
+    </section>
+
+    <section class="panel stats">
+      <h2>📊 Today</h2>
+      <div class="stat-grid">
+        <div class="stat"><span class="stat-num" id="statSessions">0</span><span class="stat-name">focus sessions</span></div>
+        <div class="stat"><span class="stat-num" id="statMinutes">0</span><span class="stat-name">focus minutes</span></div>
+        <div class="stat"><span class="stat-num" id="statCycles">0</span><span class="stat-name">cycles done</span></div>
+      </div>
+      <button class="btn btn-small btn-ghost" id="resetStatsBtn">Reset today's stats</button>
+    </section>
+
+    <footer>
+      <p>Tip: press <kbd>Space</kbd> to start / pause. A gentle chime plays when a session ends.</p>
+      <p class="muted">Your settings and stats are saved in this browser only (localStorage).</p>
+    </footer>
+  </main>
+  <script src="script.js"></script>
+</body>
+</html>
